@@ -1,87 +1,868 @@
 <!doctype html>
-<html lang="ko" class="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>이음 IEUM — 못 하나 없이 맞물리는 전통 결구 퍼즐</title>
-<meta name="description" content="못 하나 없이 나무를 맞물리는 전통 결구 퍼즐. 반턱, 장부, 주먹장 같은 진짜 이음을 손으로 맞추고, 그 이음들로 절 어귀의 문을 세웁니다.">
-<meta property="og:title" content="이음 IEUM — 전통 결구 퍼즐">
-<meta property="og:description" content="못 하나 없이. 진짜 이음을 손으로 맞추고, 그 이음들로 절 어귀의 문을 세웁니다.">
-<meta property="og:image" content="https://ssallem.github.io/ieum/main_1232x706.png"><meta property="og:url" content="https://ssallem.github.io/ieum/"><meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&display=swap">
-<style>
-:root{--ink:#16130f;--paper:#f1e7d8;--pine:#1d4a44;--seal:#c8452b;--gold:#e9b872}
-*{box-sizing:border-box}
-body{word-break:keep-all}
-body{margin:0;background:var(--ink);color:var(--paper);font:400 17px/1.75 "Noto Serif KR","Batang",Georgia,serif}
-.ko [lang=en],.en [lang=ko]{display:none}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.hero{position:relative;background:linear-gradient(100deg,rgba(22,19,15,.93) 0 38%,rgba(29,74,68,.55) 70%,rgba(22,19,15,.25)),url(shots/12-my-gate.webp) center 40%/cover;padding:26px 0 64px}
-.top{display:flex;justify-content:flex-end}
-.lang{background:none;border:1px solid rgba(241,231,216,.4);color:var(--paper);font:inherit;font-size:14px;padding:4px 12px;border-radius:3px;cursor:pointer}
-.lang:hover{border-color:var(--paper)}
-h1{font-size:clamp(64px,11vw,120px);font-weight:900;line-height:1;margin:40px 0 0;letter-spacing:.04em}
-h1 small{display:inline-block;font-size:.2em;font-weight:400;letter-spacing:.5em;opacity:.7;margin-left:.6em;vertical-align:middle}
-.tag{font-size:clamp(22px,3vw,30px);font-weight:600;color:var(--gold);margin:14px 0 10px}
-.lede{max-width:560px;margin:0 0 26px}
-.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.play{background:var(--paper);color:var(--ink);font-weight:900;font-size:19px;padding:13px 28px;border-radius:3px;text-decoration:none;transition:background .15s,color .15s}
-.play:hover,.play:focus-visible{background:var(--seal);color:var(--paper)}
-.badge{border:1px solid rgba(241,231,216,.45);padding:9px 16px;border-radius:3px;font-size:15px;opacity:.85}
-h2{margin:64px 0 18px;padding-left:12px;border-left:4px solid var(--seal);font-size:24px;font-weight:600}
-video{width:100%;aspect-ratio:16/9;background:#000;display:block;margin-top:-34px;position:relative;box-shadow:0 12px 40px rgba(0,0,0,.6)}
-.story{max-width:720px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:#1f1b15;border-top:3px solid var(--pine);padding:18px 18px 16px}
-.card b{display:block;font-size:19px;font-weight:600;color:var(--gold);margin-bottom:6px}
-.card p{margin:0;font-size:15.5px;line-height:1.65;opacity:.9}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.grid button{padding:0;border:0;background:none;cursor:zoom-in}
-.grid img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:opacity .15s}.grid button:hover img{opacity:.8}
-.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:64px;padding:22px 0;border-top:1px solid #3a3228;border-bottom:1px solid #3a3228}
-.spec dt{font-size:13px;opacity:.6}.spec dd{margin:2px 0 0;font-weight:600;font-size:15px}
-dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}dialog::backdrop{background:rgba(0,0,0,.88)}
-dialog img{max-width:96vw;max-height:92vh;display:block;cursor:zoom-out}
-footer{margin:48px 0 60px;opacity:.5;font-size:14px}
-@media(max-width:800px){.cards,.grid{grid-template-columns:repeat(2,1fr)}.spec{grid-template-columns:repeat(2,1fr)}.hero{padding-bottom:48px}video{margin-top:-24px}}
-@media(max-width:520px){.cards{grid-template-columns:1fr}}
-</style></head><body>
-<header class="hero"><div class="wrap">
-<div class="top"><button class="lang" id="lang" type="button">English</button></div>
-<h1>이음<small>IEUM</small></h1>
-<p class="tag"><span lang="ko">못 하나 없이.</span><span lang="en">Not a single nail.</span></p>
-<p class="lede"><span lang="ko">못 하나 없이 나무를 맞물리는 전통 결구 퍼즐. 도편수였던 할아버지의 말을 들으며 진짜 이음을 하나씩 손으로 맞추고, 그 이음들로 절 어귀의 문을 세웁니다.</span><span lang="en">A quiet 3D puzzle about traditional Korean joinery. Fit real wooden joints together by hand while a master carpenter grandfather teaches you his craft, then raise a temple gate from what you have learned.</span></p>
-<div class="cta"><a class="play" href="https://claude.ai/artifact/A4uLnDXCWmAyH6CvFZYPDK" target="_blank" rel="noopener"><span lang="ko">브라우저에서 해 보기 ≫</span><span lang="en">Play the web demo ≫</span></a><span class="badge"><span lang="ko">Steam 출시 준비 중 · PC</span><span lang="en">Coming to Steam · PC</span></span></div>
-</div></header>
-<main class="wrap">
-<video controls preload="metadata" poster="shots/06-gate-raised.webp" src="trailer-ko.mp4"></video>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이음 IEUM — 못 하나 없이 맞물리는 전통 결구 퍼즐</title>
+  <meta name="description" content="못 하나 없이 나무를 맞물리는 전통 결구 퍼즐. 반턱, 장부, 주먹장 같은 진짜 이음을 손으로 맞추고, 그 이음들로 절 어귀의 문을 세웁니다.">
+  <meta property="og:title" content="이음 IEUM — 전통 결구 퍼즐">
+  <meta property="og:description" content="못 하나 없이. 진짜 이음을 손으로 맞추고, 그 이음들로 절 어귀의 문을 세웁니다.">
+  <meta property="og:image" content="https://ssallem.github.io/ieum/main_1232x706.png">
+  <meta property="og:url" content="https://ssallem.github.io/ieum/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f0c0a;
+      --bg-card: #17130f;
+      --bg-elev: #1f1914;
+      --paper: #f1e7d8;
+      --paper-dim: rgba(241, 231, 216, 0.72);
+      --paper-faint: rgba(241, 231, 216, 0.48);
+      --line: rgba(241, 231, 216, 0.14);
+      --ink: #14100c;
+      --red: #c8452b;
+      --green: #1d4a44;
+      --green-deep: #143631;
+      --gold: #e9b872;
+    }
 
-<h2><span lang="ko">이런 게임입니다</span><span lang="en">About</span></h2>
-<p class="story"><span lang="ko">봄에 산불이 났습니다. 절의 문루가 탔고, 할아버지가 평생 세운 것들이 탔습니다. 할아버지는 도편수였지만 이제 손이 떨려 끌을 잡지 못합니다. 그래서 도면만 그려 본 내가 내려왔습니다.</span><span lang="en">A wildfire took the temple gate, and with it most of what my grandfather built in his life. He was a master carpenter. His hands shake now. So I came down to the workshop, someone who can draw a building but has never cut one.</span></p>
-<p class="story"><span lang="ko">나무 조각을 끌어다 대면 제 길로 밀려 들어가고, 순서가 틀리면 막혀서 튕겨 나옵니다. 할아버지는 답을 알려 주지 않고, 왜 안 들어가는지만 말해 줍니다.</span><span lang="en">Drag a piece to where it belongs and it slides home along its own path. Get the order wrong and it stops. Grandfather never gives you the answer. He tells you why it will not go in.</span></p>
-<div class="cards"><div class="card"><b><span lang="ko">진짜 이음</span><span lang="en">Real joinery</span></b><p><span lang="ko">반턱, 장부, 주먹장, 산지, 엇걸이, 사개맞춤, 숭어턱, 공포. 이름도 모양도 실제 목수의 것입니다.</span><span lang="en">Half-lap, mortise and tenon, dovetail, pegged tenon, hooked scarf, four-way column head, bracket sets. The shapes and names are the ones carpenters use.</span></p></div><div class="card"><b><span lang="ko">배운 것으로 짓는다</span><span lang="en">Build with what you learn</span></b><p><span lang="ko">앞 판에서 세운 것은 다음 판에 그대로 서 있습니다. 주춧돌에서 서까래까지, 일주문 한 채를 이어서 짓습니다.</span><span lang="en">What you raise in one puzzle is still standing in the next. From the foundation stones to the rafters, you build one temple gate.</span></p></div><div class="card"><b><span lang="ko">뜯어 보기</span><span lang="en">Take it apart</span></b><p><span lang="ko">불탄 문루의 마룻대를 거꾸로 뜯어, 옛 목수가 어떻게 지었는지 읽습니다.</span><span lang="en">Dismantle the charred ridge beam of the burnt gate to read how the old carpenters built it.</span></p></div><div class="card"><b><span lang="ko">내 문</span><span lang="en">A gate of your own</span></b><p><span lang="ko">다 지은 문은 나무와 단청, 현판을 골라 꾸미고 사진으로 남깁니다.</span><span lang="en">Choose the wood, the paintwork and the name board for your finished gate, then keep it as a photo.</span></p></div><div class="card"><b><span lang="ko">그림자 맞추기</span><span lang="en">Shadow matching</span></b><p><span lang="ko">장을 마치면 등불을 켜고, 다 짠 이음을 돌려 창호지의 그림자에 겹칩니다.</span><span lang="en">At the end of a chapter the lantern is lit. Turn a finished joint until its shadow fits the one on the paper screen.</span></p></div><div class="card"><b><span lang="ko">사계절, 다섯 장, 이음 서른 개</span><span lang="en">Four seasons, five chapters, thirty joints</span></b><p><span lang="ko">겨울 작업장에서 시작해 다음 겨울에 문이 섭니다. 제한 시간도 점수도 없습니다.</span><span lang="en">From a winter workshop to a gate standing the next winter. No timer, no score.</span></p></div></div>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--paper);
+      font: 400 17px/1.75 "Noto Serif KR", "Batang", Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+    a { color: inherit; }
 
-<h2><span lang="ko">화면</span><span lang="en">Screenshots</span></h2>
-<div class="grid"><button type="button" data-src="shots/02-tenon-guide.webp"><img loading="lazy" src="shots/02-tenon-guide.webp" alt="이음 게임 화면"></button><button type="button" data-src="shots/03-dovetail-lifted.webp"><img loading="lazy" src="shots/03-dovetail-lifted.webp" alt="이음 게임 화면"></button><button type="button" data-src="shots/04-column-head-done.webp"><img loading="lazy" src="shots/04-column-head-done.webp" alt="이음 게임 화면"></button><button type="button" data-src="shots/05-bracket-guide.webp"><img loading="lazy" src="shots/05-bracket-guide.webp" alt="이음 게임 화면"></button><button type="button" data-src="shots/06-gate-raised.webp"><img loading="lazy" src="shots/06-gate-raised.webp" alt="이음 게임 화면"></button><button type="button" data-src="shots/07-joint-book.webp"><img loading="lazy" src="shots/07-joint-book.webp" alt="이음 게임 화면"></button><button type="button" data-src="shots/08-charred-ridge.webp"><img loading="lazy" src="shots/08-charred-ridge.webp" alt="이음 게임 화면"></button><button type="button" data-src="shots/09-shadow.webp"><img loading="lazy" src="shots/09-shadow.webp" alt="이음 게임 화면"></button><button type="button" data-src="shots/10-rafters-start.webp"><img loading="lazy" src="shots/10-rafters-start.webp" alt="이음 게임 화면"></button><button type="button" data-src="shots/11-rafters-done.webp"><img loading="lazy" src="shots/11-rafters-done.webp" alt="이음 게임 화면"></button><button type="button" data-src="shots/12-my-gate.webp"><img loading="lazy" src="shots/12-my-gate.webp" alt="이음 게임 화면"></button><button type="button" data-src="shots/13-my-gate-dress.webp"><img loading="lazy" src="shots/13-my-gate-dress.webp" alt="이음 게임 화면"></button></div>
+    /* 상단 고정 막대 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 12, 10, 0.82);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 19px;
+      letter-spacing: 0.04em;
+    }
+    .seal {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      background: var(--red);
+      color: var(--paper);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      box-shadow: inset 0 0 0 1.5px rgba(241, 231, 216, 0.7);
+    }
+    .brand small {
+      font: 600 11px/1 system-ui, -apple-system, sans-serif;
+      letter-spacing: 0.28em;
+      opacity: 0.6;
+      margin-left: 2px;
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--paper-dim);
+    }
+    .nav-links a {
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--paper); }
+    .langs {
+      display: inline-flex;
+      gap: 4px;
+      padding-left: 16px;
+      border-left: 1px solid var(--line);
+    }
+    .langs button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--paper-faint);
+      font: 500 12px/1 system-ui, -apple-system, sans-serif;
+      padding: 6px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .langs button:hover { color: var(--paper); }
+    .langs button.active {
+      color: var(--paper);
+      border-color: rgba(241, 231, 216, 0.35);
+      background: rgba(241, 231, 216, 0.08);
+    }
 
-<dl class="spec">
-<div><dt><span lang="ko">장르</span><span lang="en">Genre</span></dt><dd><span lang="ko">3D 결구 퍼즐</span><span lang="en">3D joinery puzzle</span></dd></div>
-<div><dt><span lang="ko">플랫폼</span><span lang="en">Platform</span></dt><dd>PC (Steam)</dd></div>
-<div><dt><span lang="ko">분량</span><span lang="en">Length</span></dt><dd><span lang="ko">다섯 장 서른 판</span><span lang="en">5 chapters, 30 puzzles</span></dd></div>
-<div><dt><span lang="ko">언어</span><span lang="en">Languages</span></dt><dd>한국어 · English · 日本語 · 中文</dd></div>
-</dl>
-<footer>이음 IEUM · 2026</footer>
-</main>
-<dialog id="box"><img alt=""></dialog>
-<script>
-const root=document.documentElement,lb=document.getElementById('lang');
-const setLang=l=>{root.className=l;root.lang=l;lb.textContent=l==='ko'?'English':'한국어'};
-lb.onclick=()=>setLang(root.className==='ko'?'en':'ko');
-if(!navigator.language.startsWith('ko'))setLang('en');
-const box=document.getElementById('box'),big=box.firstChild,list=[...document.querySelectorAll('.grid button')];let at=0;
-const show=i=>{at=(i+list.length)%list.length;big.src=list[at].dataset.src};
-list.forEach((b,i)=>b.onclick=()=>{show(i);box.showModal()});
-box.onclick=()=>box.close();
-box.onkeydown=e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)};
-</script>
-</body></html>
+    /* 첫 화면 (게임 타이틀 화면의 송엽색 사선 구도 계승) */
+    .hero {
+      position: relative;
+      min-height: min(82vh, 740px);
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: #0b0907;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      left: 26%;
+      background: url("shots/12-my-gate.webp") center 38% / cover no-repeat;
+    }
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, var(--green-deep) 0%, rgba(20, 54, 49, 0.55) 16%, rgba(15, 12, 10, 0.05) 45%, rgba(15, 12, 10, 0.30) 100%),
+        linear-gradient(180deg, rgba(15, 12, 10, 0.14) 0%, rgba(15, 12, 10, 0) 45%, rgba(15, 12, 10, 0.68) 100%);
+    }
+    .hero-panel {
+      position: relative;
+      z-index: 2;
+      width: min(52vw, 720px);
+      background: linear-gradient(155deg, #21534c 0%, var(--green) 55%, var(--green-deep) 100%);
+      clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
+      padding: 60px 104px 56px max(28px, calc((100vw - 1180px) / 2 + 28px));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-hanja {
+      font-size: 20px;
+      letter-spacing: 0.45em;
+      opacity: 0.76;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(76px, 9.5vw, 136px);
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+    }
+    .hero-en-title {
+      margin-top: 8px;
+      font: 600 13px/1 system-ui, -apple-system, sans-serif;
+      letter-spacing: 0.48em;
+      opacity: 0.68;
+    }
+    .hero-tag {
+      margin: 24px 0 18px;
+      padding-left: 16px;
+      border-left: 4px solid var(--red);
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      line-height: 1.3;
+    }
+    .hero-lead {
+      margin: 0 0 28px;
+      max-width: 470px;
+      font-size: 16.5px;
+      line-height: 1.78;
+      color: rgba(241, 231, 216, 0.9);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 26px;
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 16.5px;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      border: 1px solid var(--paper);
+      transition: background 0.16s, color 0.16s, border-color 0.16s, transform 0.15s;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+    .btn-primary::after {
+      content: "≫";
+      color: var(--red);
+      letter-spacing: -0.18em;
+      transition: color 0.16s;
+    }
+    .btn-primary:hover {
+      background: var(--red);
+      color: var(--paper);
+      border-color: var(--red);
+    }
+    .btn-primary:hover::after { color: var(--paper); }
+    .btn-primary:active { transform: translateY(1px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      background: rgba(12, 9, 7, 0.36);
+      color: var(--paper);
+      font-size: 15px;
+      text-decoration: none;
+      border: 1px solid rgba(241, 231, 216, 0.38);
+      transition: background 0.16s, border-color 0.16s;
+    }
+    .btn-ghost:hover {
+      background: rgba(241, 231, 216, 0.14);
+      border-color: var(--paper);
+    }
+
+    .hero-meta {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font: 500 12.5px/1.5 system-ui, -apple-system, sans-serif;
+      letter-spacing: 0.08em;
+      color: rgba(241, 231, 216, 0.72);
+    }
+    .hero-meta span::before {
+      content: "· ";
+      opacity: 0.6;
+    }
+    .hero-meta span:first-child::before { content: ""; }
+
+    /* 본문 공통 */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px 96px;
+    }
+    section {
+      margin-top: 84px;
+      scroll-margin-top: 76px;
+    }
+    .sec-head {
+      margin-bottom: 26px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .sec-title {
+      margin: 0;
+      padding-left: 14px;
+      border-left: 4px solid var(--red);
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+    .sec-sub {
+      font: 500 12px/1 system-ui, -apple-system, sans-serif;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--paper-faint);
+    }
+
+    /* 예고편 */
+    .trailer-frame {
+      position: relative;
+      background: #000;
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+    .trailer-frame video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      background: #000;
+    }
+
+    /* 서사 인용구 + 소개 */
+    .story-box {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 36px;
+      padding: 38px 42px;
+      background: linear-gradient(180deg, var(--bg-card), rgba(23, 19, 15, 0.55));
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--paper);
+    }
+    .story-quote {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.9;
+      color: var(--paper);
+    }
+    .story-desc {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.85;
+      color: var(--paper-dim);
+      align-self: center;
+    }
+
+    /* 핵심 특징 6카드 */
+    .features {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      padding: 26px 26px 28px;
+      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    }
+    .card:hover {
+      border-color: rgba(233, 184, 114, 0.45);
+      background: var(--bg-elev);
+      transform: translateY(-2px);
+    }
+    .card-num {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--red);
+      letter-spacing: 0.2em;
+      margin-bottom: 8px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--paper);
+    }
+    .card p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--paper-dim);
+    }
+
+    /* 스크린샷 갤러리 (12장 3×4 균형 그리드 + 클릭 라이트박스) */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .shot {
+      position: relative;
+      margin: 0;
+      border: 1px solid var(--line);
+      background: #090706;
+      overflow: hidden;
+      cursor: zoom-in;
+      scroll-margin-top: 80px;
+    }
+    .shot img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s;
+    }
+    .shot:hover img { transform: scale(1.035); }
+    .shot figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 24px 14px 10px;
+      background: linear-gradient(180deg, transparent, rgba(10, 8, 6, 0.86));
+      font-size: 13.5px;
+      color: var(--paper);
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+    .shot:hover figcaption { opacity: 1; }
+
+    /* 게임 정보 표 */
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 40px;
+      border-top: 1px solid var(--line);
+    }
+    .spec-row {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 16px;
+      padding: 15px 4px;
+      border-bottom: 1px solid var(--line);
+      font-size: 15.5px;
+    }
+    .spec-row dt {
+      color: var(--paper-faint);
+      font-weight: 600;
+    }
+    .spec-row dd {
+      margin: 0;
+      color: var(--paper);
+    }
+    .spec-row a {
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 28px 56px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--paper-faint);
+    }
+
+    /* 라이트박스 모달 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(8, 6, 5, 0.94);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox[hidden] { display: none; }
+    .lb-img-wrap {
+      position: relative;
+      max-width: min(1280px, 92vw);
+      max-height: 80vh;
+    }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 80vh;
+      display: block;
+      border: 1px solid var(--line);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    }
+    .lb-bar {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: var(--paper-dim);
+      font-size: 15px;
+    }
+    .lb-btn {
+      background: rgba(241, 231, 216, 0.08);
+      border: 1px solid rgba(241, 231, 216, 0.3);
+      color: var(--paper);
+      padding: 8px 14px;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .lb-btn:hover { background: rgba(241, 231, 216, 0.18); }
+    .lb-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+    }
+
+    /* 태블릿 / 모바일 반응형 */
+    @media (max-width: 960px) {
+      .hero { flex-direction: column; min-height: auto; }
+      .hero-bg {
+        position: relative;
+        left: 0;
+        height: 44vw;
+        min-height: 230px;
+      }
+      .hero-bg::after {
+        background: linear-gradient(180deg, rgba(15,12,10,0.15) 0%, rgba(29,74,68,0.95) 96%, var(--green) 100%);
+      }
+      .hero-panel {
+        width: 100%;
+        clip-path: none;
+        padding: 32px 24px 44px;
+      }
+      .story-box { grid-template-columns: 1fr; gap: 20px; padding: 28px 24px; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+      .specs { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .topbar-inner { padding: 10px 16px; }
+      .nav-links { display: none; }
+      .langs { border-left: none; padding-left: 0; }
+      .hero-en-title { font-size: 11px; letter-spacing: 0.28em; }
+      main { padding: 0 18px 72px; }
+      section { margin-top: 60px; }
+      .features, .gallery { grid-template-columns: 1fr; }
+      .shot figcaption { opacity: 1; }
+      .spec-row { grid-template-columns: 104px 1fr; font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="seal">이음</span>
+        <span>이음 <small>IEUM</small></span>
+      </a>
+      <div class="nav-wrap">
+        <nav class="nav-links" aria-label="섹션 이동">
+          <a href="#trailer" data-i18n="nav_trailer">예고편</a>
+          <a href="#about" data-i18n="nav_about">게임 소개</a>
+          <a href="#screens" data-i18n="nav_screens">화면</a>
+          <a href="#info" data-i18n="nav_info">정보</a>
+        </nav>
+        <div class="langs" role="group" aria-label="Language">
+          <button type="button" data-lang="ko" class="active">한국어</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ja">日本語</button>
+          <button type="button" data-lang="zh">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" style="margin-top:0">
+    <div class="hero-bg" role="img" aria-label="숲속 절 어귀에 세워진 일주문"></div>
+    <div class="hero-panel">
+      <div class="hero-hanja">結構</div>
+      <h1 data-i18n="hero_title">이음</h1>
+      <div class="hero-en-title">IEUM · KOREAN WOOD JOINERY</div>
+      <p class="hero-tag" data-i18n="hero_tag">못 하나 없이</p>
+      <p class="hero-lead" data-i18n="hero_lead">도편수였던 할아버지의 말을 들으며 반턱, 장부, 주먹장 같은 진짜 이음을 하나씩 손으로 맞추고, 그 이음들로 절 어귀의 문을 세웁니다.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://claude.ai/artifact/A4uLnDXCWmAyH6CvFZYPDK" target="_blank" rel="noopener" data-i18n="cta_demo">웹 시연판 해 보기</a>
+        <a class="btn-ghost" href="#trailer" data-i18n="cta_trailer">예고편 보기 ▸</a>
+      </div>
+      <div class="hero-meta">
+        <span data-i18n="meta_steam">Steam 출시 준비 중 (Windows)</span>
+        <span data-i18n="meta_scope">사계절 · 5장 · 30개 이음</span>
+        <span data-i18n="meta_lang">음성·자막 4개 국어</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="trailer">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="sec_trailer">예고편</h2>
+        <span class="sec-sub">OFFICIAL TRAILER · 60FPS</span>
+      </div>
+      <div class="trailer-frame">
+        <video controls preload="metadata" poster="shots/11-rafters-done.webp" src="trailer-ko.mp4"></video>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="sec_about">이런 게임입니다</h2>
+        <span class="sec-sub">WITHOUT A SINGLE NAIL</span>
+      </div>
+      <div class="story-box">
+        <p class="story-quote" data-i18n="story_quote">봄에 산불이 났습니다.<br>절의 문루가 탔고, 할아버지가 평생 세운 것들이 탔습니다.<br>할아버지는 도편수였지만 이제 손이 떨려 끌을 잡지 못합니다.<br>그래서 도면만 그려 본 내가 내려왔습니다.</p>
+        <p class="story-desc" data-i18n="story_desc">《이음》은 한국 전통 건축의 결구를 손으로 맞춰 보는 3D 퍼즐입니다. 나무 조각을 끌어다 대면 제 길로 밀려 들어가고, 순서가 틀리면 막혀서 튕겨 나옵니다. 할아버지는 답을 알려 주지 않고, 왜 안 들어가는지만 말해 줍니다. 시간 제한도, 점수도 없습니다.</p>
+      </div>
+
+      <div class="features">
+        <article class="card">
+          <span class="card-num">一</span>
+          <h3 data-i18n="f1_t">진짜 이음</h3>
+          <p data-i18n="f1_d">반턱, 장부, 주먹장, 산지, 엇걸이, 사개맞춤, 숭어턱, 공포. 이름도 모양도 실제 목수의 것입니다.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">二</span>
+          <h3 data-i18n="f2_t">배운 것으로 짓는다</h3>
+          <p data-i18n="f2_d">앞 판에서 세운 것은 다음 판에 그대로 서 있습니다. 주춧돌에서 서까래와 기와까지, 일주문 한 채를 이어서 짓습니다.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">三</span>
+          <h3 data-i18n="f3_t">뜯어 보기</h3>
+          <p data-i18n="f3_d">불탄 문루의 헌 마룻대를 거꾸로 뜯어내며, 옛 목수가 어떤 순서로 나무를 잠갔는지 읽어 냅니다.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">四</span>
+          <h3 data-i18n="f4_t">내 문과 단청</h3>
+          <p data-i18n="f4_d">다 지은 문은 나무 수종과 단청 빛깔, 현판 글씨를 골라 꾸미고 사진과 문 코드로 남에게 건넵니다.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">五</span>
+          <h3 data-i18n="f5_t">그림자 맞추기</h3>
+          <p data-i18n="f5_d">장을 마치면 작업장에 등불을 켜고, 다 짠 이음을 이리저리 돌려 창호지의 그림자에 겹쳐 봅니다.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">六</span>
+          <h3 data-i18n="f6_t">할아버지의 목소리와 사계절</h3>
+          <p data-i18n="f6_d">맞출 때, 막힐 때, 맞췄을 때 건네는 한마디. 겨울 작업장에서 시작해 다음 겨울에 문이 섭니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="screens">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="sec_screens">화면</h2>
+        <span class="sec-sub">SCREENSHOTS · CLICK TO ENLARGE</span>
+      </div>
+      <div class="gallery" id="gallery">
+        <figure class="shot" data-idx="0"><img loading="lazy" src="shots/02-tenon-guide.webp" alt="장부맞춤과 길잡이"><figcaption data-i18n="s0">장부맞춤 · 길잡이</figcaption></figure>
+        <figure class="shot" data-idx="1"><img loading="lazy" src="shots/03-dovetail-lifted.webp" alt="주먹장맞춤"><figcaption data-i18n="s1">주먹장맞춤</figcaption></figure>
+        <figure class="shot" data-idx="2"><img loading="lazy" src="shots/04-column-head-done.webp" alt="사개맞춤 완성"><figcaption data-i18n="s2">사개맞춤</figcaption></figure>
+        <figure class="shot" data-idx="3"><img loading="lazy" src="shots/05-bracket-guide.webp" alt="주두와 첨차 공포"><figcaption data-i18n="s3">주두와 첨차 (공포)</figcaption></figure>
+        <figure class="shot" data-idx="4"><img loading="lazy" src="shots/06-gate-raised.webp" alt="모형 일주문 세우기"><figcaption data-i18n="s4">십분의 일 모형 문</figcaption></figure>
+        <figure class="shot" data-idx="5"><img loading="lazy" src="shots/07-joint-book.webp" alt="이음 목록 도감"><figcaption data-i18n="s5">이음 목록</figcaption></figure>
+        <figure class="shot" data-idx="6"><img loading="lazy" src="shots/08-charred-ridge.webp" alt="불탄 헌 마룻대 뜯기"><figcaption data-i18n="s6">헌 마룻대 (뜯어 보기)</figcaption></figure>
+        <figure class="shot" data-idx="7"><img loading="lazy" src="shots/09-shadow.webp" alt="창호지 그림자 맞추기"><figcaption data-i18n="s7">창호지 그림자 맞추기</figcaption></figure>
+        <figure class="shot" data-idx="8"><img loading="lazy" src="shots/10-rafters-start.webp" alt="서까래 걸기 시작"><figcaption data-i18n="s8">서까래 걸기</figcaption></figure>
+        <figure class="shot" data-idx="9"><img loading="lazy" src="shots/11-rafters-done.webp" alt="서까래 걸기 완성"><figcaption data-i18n="s9">일주문 골조 완성</figcaption></figure>
+        <figure class="shot" data-idx="10"><img loading="lazy" src="shots/12-my-gate.webp" alt="절 어귀에 선 일주문"><figcaption data-i18n="s10">숲속에 선 일주문</figcaption></figure>
+        <figure class="shot" data-idx="11"><img loading="lazy" src="shots/13-my-gate-dress.webp" alt="내 문 단청과 현판 꾸미기"><figcaption data-i18n="s11">내 문 꾸미기 · 단청과 현판</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="info">
+      <div class="sec-head">
+        <h2 class="sec-title" data-i18n="sec_info">게임 정보</h2>
+        <span class="sec-sub">FACT SHEET</span>
+      </div>
+      <dl class="specs">
+        <div class="spec-row"><dt data-i18n="k_title">제목</dt><dd>이음 (IEUM)</dd></div>
+        <div class="spec-row"><dt data-i18n="k_genre">장르</dt><dd data-i18n="v_genre">3D 전통 결구 퍼즐 · 조용한 건축</dd></div>
+        <div class="spec-row"><dt data-i18n="k_scope">분량</dt><dd data-i18n="v_scope">다섯 장 30판 · 그림자 맞추기 9판 · 내 문 꾸미기</dd></div>
+        <div class="spec-row"><dt data-i18n="k_platform">플랫폼</dt><dd data-i18n="v_platform">Steam (Windows PC) 출시 준비 중</dd></div>
+        <div class="spec-row"><dt data-i18n="k_lang">지원 언어</dt><dd data-i18n="v_lang">한국어 · English · 日本語 · 简体中文 (자막·음성)</dd></div>
+        <div class="spec-row"><dt data-i18n="k_demo">시연판</dt><dd><a href="https://claude.ai/artifact/A4uLnDXCWmAyH6CvFZYPDK" target="_blank" rel="noopener" data-i18n="v_demo">웹 브라우저에서 바로 해 보기 (9판)</a></dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <span>이음 IEUM — <span data-i18n="hero_tag">못 하나 없이</span></span>
+    <span>© 2026 KayGames</span>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="화면 크게 보기">
+    <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="닫기">✕</button>
+    <div class="lb-img-wrap">
+      <img id="lb-img" src="" alt="">
+    </div>
+    <div class="lb-bar">
+      <button type="button" class="lb-btn" id="lb-prev" aria-label="이전">‹</button>
+      <span id="lb-caption"></span>
+      <button type="button" class="lb-btn" id="lb-next" aria-label="다음">›</button>
+    </div>
+  </div>
+
+  <script>
+    const COPY = {
+      ko: {
+        nav_trailer: "예고편", nav_about: "게임 소개", nav_screens: "화면", nav_info: "정보",
+        hero_title: "이음", hero_tag: "못 하나 없이",
+        hero_lead: "도편수였던 할아버지의 말을 들으며 반턱, 장부, 주먹장 같은 진짜 이음을 하나씩 손으로 맞추고, 그 이음들로 절 어귀의 문을 세웁니다.",
+        cta_demo: "웹 시연판 해 보기", cta_trailer: "예고편 보기 ▸",
+        meta_steam: "Steam 출시 준비 중 (Windows)", meta_scope: "사계절 · 5장 · 30개 이음", meta_lang: "음성·자막 4개 국어",
+        sec_trailer: "예고편", sec_about: "이런 게임입니다", sec_screens: "화면", sec_info: "게임 정보",
+        story_quote: "봄에 산불이 났습니다.<br>절의 문루가 탔고, 할아버지가 평생 세운 것들이 탔습니다.<br>할아버지는 도편수였지만 이제 손이 떨려 끌을 잡지 못합니다.<br>그래서 도면만 그려 본 내가 내려왔습니다.",
+        story_desc: "《이음》은 한국 전통 건축의 결구를 손으로 맞춰 보는 3D 퍼즐입니다. 나무 조각을 끌어다 대면 제 길로 밀려 들어가고, 순서가 틀리면 막혀서 튕겨 나옵니다. 할아버지는 답을 알려 주지 않고, 왜 안 들어가는지만 말해 줍니다. 시간 제한도, 점수도 없습니다.",
+        f1_t: "진짜 이음", f1_d: "반턱, 장부, 주먹장, 산지, 엇걸이, 사개맞춤, 숭어턱, 공포. 이름도 모양도 실제 목수의 것입니다.",
+        f2_t: "배운 것으로 짓는다", f2_d: "앞 판에서 세운 것은 다음 판에 그대로 서 있습니다. 주춧돌에서 서까래와 기와까지, 일주문 한 채를 이어서 짓습니다.",
+        f3_t: "뜯어 보기", f3_d: "불탄 문루의 헌 마룻대를 거꾸로 뜯어내며, 옛 목수가 어떤 순서로 나무를 잠갔는지 읽어 냅니다.",
+        f4_t: "내 문과 단청", f4_d: "다 지은 문은 나무 수종과 단청 빛깔, 현판 글씨를 골라 꾸미고 사진과 문 코드로 남에게 건넵니다.",
+        f5_t: "그림자 맞추기", f5_d: "장을 마치면 작업장에 등불을 켜고, 다 짠 이음을 이리저리 돌려 창호지의 그림자에 겹쳐 봅니다.",
+        f6_t: "할아버지의 목소리와 사계절", f6_d: "맞출 때, 막힐 때, 맞췄을 때 건네는 한마디. 겨울 작업장에서 시작해 다음 겨울에 문이 섭니다.",
+        s0: "장부맞춤 · 길잡이", s1: "주먹장맞춤", s2: "사개맞춤", s3: "주두와 첨차 (공포)",
+        s4: "십분의 일 모형 문", s5: "이음 목록", s6: "헌 마룻대 (뜯어 보기)", s7: "창호지 그림자 맞추기",
+        s8: "서까래 걸기", s9: "일주문 골조 완성", s10: "숲속에 선 일주문", s11: "내 문 꾸미기 · 단청과 현판",
+        k_title: "제목", k_genre: "장르", v_genre: "3D 전통 결구 퍼즐 · 조용한 건축",
+        k_scope: "분량", v_scope: "다섯 장 30판 · 그림자 맞추기 9판 · 내 문 꾸미기",
+        k_platform: "플랫폼", v_platform: "Steam (Windows PC) 출시 준비 중",
+        k_lang: "지원 언어", v_lang: "한국어 · English · 日本語 · 简体中文 (자막·음성)",
+        k_demo: "시연판", v_demo: "웹 브라우저에서 바로 해 보기 (9판)"
+      },
+      en: {
+        nav_trailer: "Trailer", nav_about: "About", nav_screens: "Screenshots", nav_info: "Fact Sheet",
+        hero_title: "IEUM", hero_tag: "Not a single nail",
+        hero_lead: "A quiet 3D puzzle about traditional Korean joinery. Fit real wooden joints together by hand with no nails and no glue, then raise a temple gate from what you have learned.",
+        cta_demo: "Play Web Demo", cta_trailer: "Watch Trailer ▸",
+        meta_steam: "Coming to Steam (Windows)", meta_scope: "4 Seasons · 5 Chapters · 30 Joints", meta_lang: "Voiced in 4 Languages",
+        sec_trailer: "Trailer", sec_about: "About the Game", sec_screens: "Screenshots", sec_info: "Fact Sheet",
+        story_quote: "A wildfire took the temple gate,<br>and with it most of what my grandfather built in his life.<br>He was a master carpenter. His hands shake now.<br>So I came down to the workshop—someone who can draw a building, but has never cut one.",
+        story_desc: "IEUM is a 3D puzzle about the joints that hold traditional Korean buildings together. Drag a piece to where it belongs and it slides home along its own path. Get the order wrong and it stops. Grandfather never gives you the answer—only why it will not go in. No timer, no score.",
+        f1_t: "Real Joinery", f1_d: "Half-lap, mortise and tenon, dovetail, pegged tenon, hooked scarf, four-way column head, bracket sets—the shapes and names carpenters actually use.",
+        f2_t: "Build With What You Learn", f2_d: "What you raise in one puzzle is still standing in the next. From foundation stones to rafters and roof tiles, you build one temple gate.",
+        f3_t: "Take It Apart", f3_d: "Dismantle the charred ridge beam of the burnt gate in reverse order to read how the old carpenters locked it together.",
+        f4_t: "A Gate of Your Own", f4_d: "Choose the timber species, Dancheong paintwork, and signboard for your finished gate, then share a photo or gate code.",
+        f5_t: "Shadow Matching", f5_d: "At the end of a chapter, the lantern is lit. Turn a finished joint until its shadow aligns with the paper screen.",
+        f6_t: "A Voiced Teacher & Four Seasons", f6_d: "A quiet word when you start, when you are stuck, and when it fits—from a winter workshop to a gate standing the next winter.",
+        s0: "Mortise & Tenon · Guide", s1: "Dovetail Joint", s2: "Four-Way Column Head", s3: "Bracket Set (Gongpo)",
+        s4: "1:10 Scale Model Gate", s5: "Book of Joints", s6: "Charred Ridge Beam", s7: "Paper Screen Shadow Matching",
+        s8: "Laying the Rafters", s9: "Completed Gate Frame", s10: "Temple Gate in the Forest", s11: "Customizing Wood, Paintwork & Signboard",
+        k_title: "Title", k_genre: "Genre", v_genre: "3D Wood Joinery Puzzle · Cozy Building",
+        k_scope: "Content", v_scope: "5 Chapters (30 Joints) · 9 Shadow Puzzles · Custom Gate",
+        k_platform: "Platform", v_platform: "Coming to Steam (Windows PC)",
+        k_lang: "Languages", v_lang: "Korean · English · Japanese · Simplified Chinese (Text & Voice)",
+        k_demo: "Web Demo", v_demo: "Play 9-Puzzle Demo in Browser"
+      },
+      ja: {
+        nav_trailer: "予告編", nav_about: "ゲーム紹介", nav_screens: "画面", nav_info: "基本情報",
+        hero_title: "이음", hero_tag: "釘を一本も使わずに",
+        hero_lead: "棟梁だった祖父の言葉を聞きながら、相欠き・ほぞ差し・蟻組みといった本物の継手をひとつずつ手で組み、寺の入り口の門を建てます。",
+        cta_demo: "ブラウザ体験版を遊ぶ", cta_trailer: "予告編を見る ▸",
+        meta_steam: "Steam 発売予定 (Windows)", meta_scope: "四季 · 全5章 · 30の継手", meta_lang: "4言語フルボイス・字幕",
+        sec_trailer: "予告編", sec_about: "ゲームについて", sec_screens: "スクリーンショット", sec_info: "基本情報",
+        story_quote: "春、山火事がありました。<br>寺の門楼が焼け、祖父が一生かけて建てたものが焼けました。<br>祖父は棟梁でしたが、今は手が震えて鑿を握れません。<br>だから、図面しか引いたことのない私が帰ってきました。",
+        story_desc: "『IEUM(이음)』は韓国伝統建築の継手を自分の手で組む3Dパズルです。木の部材を近づけると決まった道筋に沿って滑り込み、順番が違うとつかえて弾かれます。祖父は答えを教えず、なぜ入らないのかだけを教えてくれます。制限時間もスコアもありません。",
+        f1_t: "本物の継手", f1_d: "相欠き、ほぞ差し、蟻組み、込み栓ほぞ、四方差し、組物。名前も形も、実際に大工が使うものです。",
+        f2_t: "覚えた技で建てる", f2_d: "前のパズルで組んだ部材は次のパズルでもそのまま残ります。礎石から垂木・瓦まで一柱門を一棟組み上げます。",
+        f3_t: "ばらして読む", f3_d: "焼けた門楼の棟木を逆の順にばらし、昔の大工がどう組んだのかを読み解きます。",
+        f4_t: "私の門と丹青", f4_d: "建て終えた門は木材と丹青、扁額を選んで飾り、写真や門コードで共有できます。",
+        f5_t: "影合わせ", f5_d: "章を終えると灯がともります。組み上がった継手を回して、障子に映る影に重ねます。",
+        f6_t: "祖父の声と四季", f6_d: "組むとき、つかえたとき、組み上がったときにひとことずつ。冬の作業場から次の冬まで。",
+        s0: "ほぞ差し · 案内", s1: "蟻組み", s2: "四方差し", s3: "組物",
+        s4: "十分の一の模型門", s5: "継手帳", s6: "焼けた棟木の解体", s7: "障子の影合わせ",
+        s8: "垂木掛け", s9: "一柱門の骨組み完成", s10: "森に建つ一柱門", s11: "私の門 · 丹青と扁額",
+        k_title: "タイトル", k_genre: "ジャンル", v_genre: "3D伝統木組みパズル",
+        k_scope: "ボリューム", v_scope: "全5章30ステージ · 影合わせ9問 · 門の装飾",
+        k_platform: "対応機種", v_platform: "Steam (Windows PC) 予定",
+        k_lang: "対応言語", v_lang: "韓国語 · 英語 · 日本語 · 簡体字中国語（字幕・音声）",
+        k_demo: "体験版", v_demo: "ブラウザで体験版を遊ぶ（9ステージ）"
+      },
+      zh: {
+        nav_trailer: "预告片", nav_about: "游戏介绍", nav_screens: "画面", nav_info: "基本信息",
+        hero_title: "이음", hero_tag: "不用一根钉",
+        hero_lead: "听着曾是大木匠的爷爷的话，亲手拼合半搭接、直榫、燕尾榫等真实的榫卯，再用这些榫卯立起一座一柱门。",
+        cta_demo: "网页试玩版", cta_trailer: "观看预告片 ▸",
+        meta_steam: "即将登陆 Steam (Windows)", meta_scope: "四季 · 五章 · 30个榫卯", meta_lang: "四语字幕与配音",
+        sec_trailer: "预告片", sec_about: "关于这款游戏", sec_screens: "游戏画面", sec_info: "基本信息",
+        story_quote: "春天，山上起了火。<br>寺里的门楼烧了，爷爷一辈子建起来的东西也烧了。<br>爷爷是大木匠，如今手抖得握不住凿子。<br>所以，只画过图纸的我回来了。",
+        story_desc: "《IEUM(이음)》是一款亲手拼合韩国传统建筑榫卯的3D解谜游戏。把木料拖到位，它会顺着既定的路径滑进去；顺序错了，就会被卡住弹回来。爷爷不告诉你答案，只告诉你为什么进不去。没有时间限制，也没有分数。",
+        f1_t: "真实的榫卯", f1_d: "半搭接、直榫、燕尾榫、销钉榫、四向榫、斗拱。名称和形状都是木匠实际使用的。",
+        f2_t: "用学到的手艺建门", f2_d: "上一关搭好的构件，下一关依然留在原位。从柱础到椽子与屋瓦，一步步建起整座一柱门。",
+        f3_t: "拆开来看", f3_d: "将烧毁的门楼脊檩按相反的顺序拆解，读懂从前的木匠是如何锁住木头的。",
+        f4_t: "我的门与丹青", f4_d: "建好的门可以挑选木料、丹青色彩和匾额来装点，再将照片和门代码分享给他人。",
+        f5_t: "对影子", f5_d: "一章结束，灯就点上了。转动拼好的榫卯，让它与窗纸上的影子重合。",
+        f6_t: "爷爷的声音与四季", f6_d: "动手时、卡住时、拼合时，各有一句话。从冬天的作坊开始，到下一个冬天一柱门落成。",
+        s0: "直榫 · 指引", s1: "燕尾榫", s2: "四向榫", s3: "斗拱",
+        s4: "十分之一模型门", s5: "榫卯谱", s6: "拆解烧焦的脊檩", s7: "窗纸对影子",
+        s8: "架椽子", s9: "一柱门木构完成", s10: "林间一柱门", s11: "装点我的门 · 丹青与匾额",
+        k_title: "游戏名称", k_genre: "类型", v_genre: "3D传统榫卯解谜 · 静谧建造",
+        k_scope: "内容", v_scope: "五章30关 · 对影子9关 · 门楼装点",
+        k_platform: "平台", v_platform: "即将登陆 Steam (Windows PC)",
+        k_lang: "支持语言", v_lang: "韩语 · 英语 · 日语 · 简体中文（字幕与配音）",
+        k_demo: "试玩版", v_demo: "在浏览器中直接试玩（9关）"
+      }
+    };
+
+    let curLang = "ko";
+    function applyLang(lang) {
+      if (!COPY[lang]) return;
+      curLang = lang;
+      document.documentElement.lang = lang;
+      const dict = COPY[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll(".langs button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+      if (!lb.hidden) updateLightbox();
+    }
+
+    document.querySelectorAll(".langs button").forEach((b) => {
+      b.addEventListener("click", () => applyLang(b.dataset.lang));
+    });
+
+
+    // 라이트박스
+    const shots = [...document.querySelectorAll(".shot")];
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbCap = document.getElementById("lb-caption");
+    let curIdx = 0;
+
+    function updateLightbox() {
+      const fig = shots[curIdx];
+      const img = fig.querySelector("img");
+      const cap = fig.querySelector("figcaption").textContent;
+      lbImg.src = img.getAttribute("src");
+      lbImg.alt = cap;
+      lbCap.textContent = cap + "  (" + (curIdx + 1) + " / " + shots.length + ")";
+    }
+
+    function openLightbox(idx) {
+      curIdx = (idx + shots.length) % shots.length;
+      updateLightbox();
+      lb.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lb.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    shots.forEach((fig, i) => fig.addEventListener("click", () => openLightbox(i)));
+    document.getElementById("lb-close").addEventListener("click", closeLightbox);
+    document.getElementById("lb-prev").addEventListener("click", () => openLightbox(curIdx - 1));
+    document.getElementById("lb-next").addEventListener("click", () => openLightbox(curIdx + 1));
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+    window.addEventListener("keydown", (e) => {
+      if (lb.hidden) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") openLightbox(curIdx - 1);
+      if (e.key === "ArrowRight") openLightbox(curIdx + 1);
+    });
+
+    // 언어 초기화는 라이트박스 변수가 만들어진 뒤에 한다(applyLang이 lb를 읽는다)
+    const urlLang = new URLSearchParams(location.search).get("lang");
+    const navLang = (navigator.language || "").slice(0, 2).toLowerCase();
+    if (urlLang && COPY[urlLang]) applyLang(urlLang);
+    else if (navLang && navLang !== "ko" && COPY[navLang]) applyLang(navLang);
+  </script>
+</body>
+</html>
